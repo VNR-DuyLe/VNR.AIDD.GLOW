@@ -75,6 +75,16 @@
     .kit-card .io-arrow { text-align:center; color:var(--color); font-size:19px; line-height:1; }
     .kit-card .handoff { margin-top:14px; padding-top:13px; border-top:1px solid var(--line); font-size:15px; line-height:1.35; color:#a9bdd2; }
 
+    .kit-detail .topline { margin-bottom:18px; }
+    .kit-io-strip { display:grid; grid-template-columns:1fr 190px 1fr; gap:14px; align-items:stretch; margin-bottom:24px; }
+    .kit-io-side { padding:13px 17px; border:1px solid var(--line); border-radius:15px; background:rgba(5,14,25,.62); }
+    .kit-io-side strong { display:block; margin-bottom:5px; color:var(--color); font-size:12px; letter-spacing:.12em; }
+    .kit-io-side span { color:#d7e3ef; font-size:15px; line-height:1.35; }
+    .kit-io-process { display:grid; place-items:center; text-align:center; border-radius:15px; color:var(--color); background:var(--soft); font-size:13px; font-weight:900; letter-spacing:.08em; }
+    .kit-io-process span { display:block; font-size:22px; line-height:1; margin-top:3px; }
+    .kit-detail .pipeline, .kit-detail .qc-flow { margin-top:0; }
+    .kit-detail .feedback { margin-top:24px; }
+
     .system-flow { display:grid; grid-template-columns: 1fr 82px 1fr 82px 1fr; align-items:stretch; gap:0; margin-top:56px; }
     .stage { position:relative; min-height:390px; border:1px solid var(--line); border-radius:25px; padding:30px 28px; background:rgba(13,27,44,.92); }
     .stage.ba { border-top:5px solid var(--ba); } .stage.dev { border-top:5px solid var(--dev); } .stage.qc { border-top:5px solid var(--qc); }
@@ -231,8 +241,9 @@
         </div>
       </section>
 
-      <section class="slide" data-kicker="03 · BA-kit">
-        <div class="topline"><div><div class="eyebrow">BA-kit · Clarify before build</div><h2>BA-kit biến thông tin phân tán thành một hợp đồng triển khai sạch</h2></div><span class="pill ba">Output chính: spec.md</span></div>
+      <section class="slide kit-detail" data-kicker="03 · BA-kit">
+        <div class="topline"><div><div class="eyebrow">BA-kit · Clarify before build</div><h2>BA-kit biến thông tin phân tán thành một hợp đồng triển khai sạch</h2></div></div>
+        <div class="kit-io-strip" style="--color:var(--ba);--soft:var(--ba-soft)"><div class="kit-io-side"><strong>INPUT</strong><span>TFS URL/ID · mô tả tự do · tài liệu nghiệp vụ · UI/design reference</span></div><div class="kit-io-process">BA-KIT PROCESS<span>→</span></div><div class="kit-io-side"><strong>OUTPUT</strong><span><span class="mono">spec.md</span> · AC có traceability · scope · dependency · data dictionary</span></div></div>
         <div class="split">
           <div class="steps">
             <div class="step" style="--color:var(--ba)"><div class="n">1</div><div><strong>Tiếp nhận & chuẩn hoá</strong><span>TFS URL/ID, content, mô tả tự do hoặc tài liệu nguồn → raw 11 sections.</span></div></div>
@@ -262,8 +273,9 @@
         <div class="panel" style="margin-top:26px;padding:19px 25px;display:flex;align-items:center;justify-content:space-between;border-color:rgba(255,209,102,.34)"><strong style="font-size:18px;color:var(--warn)">Nguyên tắc:</strong><span style="font-size:18px;color:#d2deeb">Dev không tự lấp khoảng trống nghiệp vụ; BA không quyết thay giải pháp kỹ thuật.</span></div>
       </section>
 
-      <section class="slide" data-kicker="05 · Dev-kit">
+      <section class="slide kit-detail" data-kicker="05 · Dev-kit">
         <div class="topline"><div><div class="eyebrow">Dev-kit · Build with evidence</div><h2>Dev-kit chuyển spec thành code qua một pipeline có checkpoint và quality loop</h2></div><span class="pill dev">1 human checkpoint tại B2</span></div>
+        <div class="kit-io-strip" style="--color:var(--dev);--soft:var(--dev-soft)"><div class="kit-io-side"><strong>INPUT</strong><span><span class="mono">spec.md</span> đã qua gate · source code · architecture/rules · data model</span></div><div class="kit-io-process">DEV-KIT PROCESS<span>→</span></div><div class="kit-io-side"><strong>OUTPUT</strong><span><span class="mono">plan.md</span> · tasks · code/build · review report · implementation evidence</span></div></div>
         <div class="pipeline">
           <div class="pipe-node"><div class="b">B0</div><strong>Validate</strong><small>Spec hợp lệ?</small></div>
           <div class="pipe-node"><div class="b">B1</div><strong>Gap Check</strong><small>Exist / mismatch / missing</small></div>
@@ -296,8 +308,9 @@
         <div style="margin-top:28px;display:flex;justify-content:center"><span class="pill qc">QC-kit yêu cầu tối thiểu: spec.md + plan.md + app có thể chạy</span></div>
       </section>
 
-      <section class="slide" data-kicker="07 · QC-kit">
+      <section class="slide kit-detail" data-kicker="07 · QC-kit">
         <div class="topline"><div><div class="eyebrow">QC-kit · Test, classify, route</div><h2>QC-kit tạo bằng chứng chất lượng theo tám giai đoạn, không dừng ở “test pass/fail”</h2></div></div>
+        <div class="kit-io-strip" style="--color:var(--qc);--soft:var(--qc-soft)"><div class="kit-io-side"><strong>INPUT</strong><span><span class="mono">spec.md</span> · <span class="mono">plan.md</span> · app/build chạy được · review & risk areas</span></div><div class="kit-io-process">QC-KIT PROCESS<span>→</span></div><div class="kit-io-side"><strong>OUTPUT</strong><span>Test cases/results · evidence · bug/triage · RAG · khuyến nghị go / no-go</span></div></div>
         <div class="qc-flow">
           <article class="qc-phase"><div class="idx">GĐ 1–2</div><h3>Setup & Discover</h3><p>Khởi tạo Playwright, login, crawl component và user flow.</p><div class="file mono">url-aliases · component · userflow</div></article>
           <article class="qc-phase"><div class="idx">GĐ 3–4</div><h3>Map & Generate</h3><p>Page Object mapping; sinh test case và test data từ spec + plan.</p><div class="file mono">Page.ts · testcase.md · datafake</div></article>
