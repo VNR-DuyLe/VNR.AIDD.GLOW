@@ -62,13 +62,18 @@
     .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
 
     .cards-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
-    .kit-card { min-height:360px; padding:30px; border-radius:24px; border:1px solid var(--line); background:linear-gradient(150deg,#10233a,#0b1829); position:relative; overflow:hidden; }
+    .kit-card { min-height:448px; padding:28px; border-radius:24px; border:1px solid var(--line); background:linear-gradient(150deg,#10233a,#0b1829); position:relative; overflow:hidden; }
     .kit-card::before { content:""; position:absolute; left:0; top:0; right:0; height:5px; background:var(--color); }
     .kit-card .num { position:absolute; right:24px; top:18px; font-size:74px; font-weight:900; line-height:1; color:rgba(255,255,255,.05); }
-    .kit-card h3 { color:var(--color); font-size:27px; margin:12px 0 22px; }
+    .kit-card h3 { color:var(--color); font-size:27px; margin:12px 0 18px; }
     .kit-card ul { margin:0; padding-left:20px; font-size:19px; line-height:1.52; color:#c7d6e5; }
     .kit-card li + li { margin-top:10px; }
-    .kit-card .handoff { position:absolute; left:30px; right:30px; bottom:28px; padding-top:15px; border-top:1px solid var(--line); font-size:17px; color:#a9bdd2; }
+    .kit-card .io-map { display:grid; gap:10px; }
+    .kit-card .io-box { padding:14px 16px; border-radius:14px; border:1px solid var(--line); background:rgba(5,14,25,.62); }
+    .kit-card .io-label { display:block; margin-bottom:6px; color:var(--color); font-size:12px; font-weight:900; letter-spacing:.12em; }
+    .kit-card .io-value { color:#d7e3ef; font-size:16px; line-height:1.38; }
+    .kit-card .io-arrow { text-align:center; color:var(--color); font-size:19px; line-height:1; }
+    .kit-card .handoff { margin-top:14px; padding-top:13px; border-top:1px solid var(--line); font-size:15px; line-height:1.35; color:#a9bdd2; }
 
     .system-flow { display:grid; grid-template-columns: 1fr 82px 1fr 82px 1fr; align-items:stretch; gap:0; margin-top:56px; }
     .stage { position:relative; min-height:390px; border:1px solid var(--line); border-radius:25px; padding:30px 28px; background:rgba(13,27,44,.92); }
@@ -220,9 +225,9 @@
       <section class="slide" data-kicker="02 · Ownership">
         <div class="topline"><div><div class="eyebrow">Vai trò của từng kit</div><h2>Mỗi kit chịu trách nhiệm cho một loại “đúng” khác nhau</h2></div></div>
         <div class="cards-3">
-          <article class="kit-card" style="--color:var(--ba)"><span class="num">01</span><span class="pill ba">BA-kit</span><h3>Đúng nghiệp vụ</h3><ul><li>Yêu cầu có nguồn và không mơ hồ</li><li>AC Given / When / Then có traceability</li><li>Scope, màn hình, dependency rõ</li></ul><div class="handoff">Gate: PASS / WARN mới bàn giao Dev</div></article>
-          <article class="kit-card" style="--color:var(--dev)"><span class="num">02</span><span class="pill dev">Dev-kit</span><h3>Đúng kỹ thuật</h3><ul><li>Plan bám spec và kiến trúc</li><li>Task có dependency, file-path rõ</li><li>Code qua build, review và security</li></ul><div class="handoff">Gate: không còn blocker trước QC</div></article>
-          <article class="kit-card" style="--color:var(--qc)"><span class="num">03</span><span class="pill qc">QC-kit</span><h3>Đúng khi vận hành</h3><ul><li>Test coverage bắt nguồn từ spec/plan</li><li>Kiểm thử chức năng, API và UI</li><li>Triage có Severity, Lớp và PIC</li></ul><div class="handoff">Gate: RAG + pass rate + go / no-go</div></article>
+          <article class="kit-card" style="--color:var(--ba)"><span class="num">01</span><span class="pill ba">BA-kit</span><h3>Ý tưởng → Spec sẵn sàng</h3><div class="io-map"><div class="io-box"><span class="io-label">INPUT</span><div class="io-value">TFS URL/ID · mô tả tự do · tài liệu nghiệp vụ · UI/design reference</div></div><div class="io-arrow">↓</div><div class="io-box"><span class="io-label">OUTPUT</span><div class="io-value"><span class="mono">spec.md</span> · AC có traceability · scope · dependency · data dictionary</div></div></div><div class="handoff"><strong>Gate:</strong> PASS / WARN, không còn câu hỏi blocking → bàn giao Dev</div></article>
+          <article class="kit-card" style="--color:var(--dev)"><span class="num">02</span><span class="pill dev">Dev-kit</span><h3>Spec → Phần mềm chạy được</h3><div class="io-map"><div class="io-box"><span class="io-label">INPUT</span><div class="io-value"><span class="mono">spec.md</span> đã qua gate · source code · architecture/rules · data model</div></div><div class="io-arrow">↓</div><div class="io-box"><span class="io-label">OUTPUT</span><div class="io-value"><span class="mono">plan.md</span> · tasks · code/build · review report · implementation evidence</div></div></div><div class="handoff"><strong>Gate:</strong> build xanh, review đạt, không còn blocker → bàn giao QC</div></article>
+          <article class="kit-card" style="--color:var(--qc)"><span class="num">03</span><span class="pill qc">QC-kit</span><h3>Build → Bằng chứng release</h3><div class="io-map"><div class="io-box"><span class="io-label">INPUT</span><div class="io-value"><span class="mono">spec.md</span> · <span class="mono">plan.md</span> · app/build chạy được · review & risk areas</div></div><div class="io-arrow">↓</div><div class="io-box"><span class="io-label">OUTPUT</span><div class="io-value">Test cases/results · evidence · bug/triage · RAG · khuyến nghị go / no-go</div></div></div><div class="handoff"><strong>Gate:</strong> coverage + pass rate + severity + owner rõ ràng</div></article>
         </div>
       </section>
 

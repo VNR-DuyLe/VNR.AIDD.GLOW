@@ -1,0 +1,5 @@
+2026-07-16T11:32:36.135Z | INFO | Starting MCP MSSQL Server from: C:\Users\duy.le\AppData\Local\npm-cache\_npx\8536c8c0b0599908\node_modules\@vat-mcp\mssql-service\src\server-final.js
+2026-07-16T11:32:36.137Z | INFO | Starting MCP MSSQL Server with environment: | {"MSSQL_SERVER":"103.127.207.231","MSSQL_PORT":"2268","MSSQL_USER":"sa","MSSQL_DATABASE":"DAESANG","MSSQL_SCHEMA":"dbo","MSSQL_ENCRYPT":"false","MSSQL_TRUST_SERVER_CERTIFICATE":"true"}
+2026-07-16T11:32:36.150Z | INFO | MCP MSSQL Server process started with PID: 1428
+2026-07-16T11:32:36.151Z | INFO | Signal handlers registered for SIGINT and SIGTERM
+2026-07-16T11:32:36.151Z | INFO | Press Ctrl+C to gracefully shutdown the server
