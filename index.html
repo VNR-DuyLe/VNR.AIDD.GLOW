@@ -189,8 +189,10 @@
     body.overview { overflow:auto; background:#07111f; }
     body.overview #viewport { position:static; display:block; padding:24px; overflow:auto; }
     body.overview #deck { transform:none !important; width:100%; height:auto; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; background:transparent; box-shadow:none; }
-    body.overview .slide { position:relative; display:block; width:1600px; height:900px; transform:scale(calc((100vw - 88px)/4800)); transform-origin:top left; margin-bottom:calc(-900px + (100vw - 88px)*.1875); cursor:pointer; border:1px solid #26425f; }
-    body.overview #chrome { display:none; }
+    body.overview .slide { position:relative; display:block; width:1600px; height:900px; transform:scale(var(--overview-scale,.3)); transform-origin:top left; margin-bottom:calc(var(--overview-height,270px) - 900px); cursor:pointer; border:1px solid #26425f; animation:none; }
+    body.overview #chrome { display:block; }
+    body.overview #progress, body.overview #counter, body.overview #hint { display:none; }
+    body.overview #overviewBtn { position:fixed; right:22px; top:18px; background:rgba(7,17,31,.94); box-shadow:0 8px 28px rgba(0,0,0,.35); }
 
     @media print {
       html,body { overflow:visible; background:#fff; }
@@ -410,7 +412,14 @@
       const overviewBtn = document.getElementById('overviewBtn');
       let index = 0;
 
+      function setOverviewMetrics() {
+        const columnWidth = Math.max(240, (innerWidth - 88) / 3);
+        const scale = columnWidth / 1600;
+        document.documentElement.style.setProperty('--overview-scale', scale.toFixed(5));
+        document.documentElement.style.setProperty('--overview-height', `${900 * scale}px`);
+      }
       function fit() {
+        setOverviewMetrics();
         if (document.body.classList.contains('overview')) return;
         const scale = Math.min(innerWidth / 1600, innerHeight / 900);
         deck.style.transform = `scale(${scale})`;
